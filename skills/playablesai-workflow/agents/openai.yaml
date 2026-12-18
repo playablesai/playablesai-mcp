@@ -1,0 +1,11 @@
+interface:
+  display_name: "Playables.ai Workflow"
+  short_description: "Create, test and publish native playable ads"
+  brand_color: "#2563FF"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "playablesai"
+      description: "Create, edit, preview and publish Playables.ai projects"
+      transport: "streamable_http"
+      url: "https://mcp.playables.ai/mcp"

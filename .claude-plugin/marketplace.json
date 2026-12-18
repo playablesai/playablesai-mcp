@@ -1,0 +1,14 @@
+{
+  "name": "playablesai",
+  "description": "The Playables.ai plugin: create, edit, test and publish interactive experiences with playables.ai.",
+  "owner": {
+    "name": "Playables dot AI Oy",
+    "url": "https://playables.ai"
+  },
+  "plugins": [
+    {
+      "name": "playables-ai",
+      "source": "./"
+    }
+  ]
+}

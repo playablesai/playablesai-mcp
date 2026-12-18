@@ -1,0 +1,24 @@
+{
+  "name": "playables-ai",
+  "displayName": "Playables.ai Ad Creator",
+  "version": "1.0.0",
+  "description": "Create, edit, test and publish interactive experiences with playables.ai.",
+  "author": {
+    "name": "Playables dot AI Oy",
+    "url": "https://playables.ai"
+  },
+  "homepage": "https://playables.ai",
+  "repository": "https://github.com/playablesai/playablesai-mcp",
+  "license": "MIT",
+  "keywords": [
+    "playable ads",
+    "advertising",
+    "game publishing",
+    "marketing"
+  ],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://playables.ai/",
+  "supportUrl": "https://playables.ai/",
+  "privacyPolicyUrl": "https://playables.ai/privacy-policy",
+  "termsOfServiceUrl": "https://playables.ai/terms-of-service"
+}

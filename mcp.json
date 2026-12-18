@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "playablesai": {
+      "type": "streamable-http",
+      "url": "https://mcp.playables.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://playables.ai/oauth-authorize",
+            "tokenUrl": "https://htjb1bwofa.execute-api.eu-west-1.amazonaws.com/production/oauth/token",
+            "registrationUrl": "https://htjb1bwofa.execute-api.eu-west-1.amazonaws.com/production/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "baseScopes": ["mcp"]
+          }
+        }
+      }
+    }
+  }
+}

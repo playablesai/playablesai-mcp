@@ -1,0 +1,116 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "playables-ai",
+  "version": "1.0.0",
+  "description": "Create, edit, test and publish interactive experiences with playables.ai.",
+  "author": {
+    "name": "Playables dot AI Oy",
+    "url": "https://playables.ai"
+  },
+  "homepage": "https://playables.ai",
+  "keywords": [
+    "playable ads",
+    "advertising",
+    "game publishing",
+    "marketing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Playables.ai Ad Creator",
+        "shortDescription": "Generate, test, iterate, scale",
+        "longDescription": "Create playable ads in ChatGPT and Codex with Playables.ai. Give players a short, interactive taste of your game, app, or product. Describe what you want them to do, such as match three items, solve a puzzle, or customize a product. Start with a brief, reuse your artwork and logo, or turn a moment from a gameplay or product video into something people can try.\n\nAsk for changes in plain language. Shorten the tutorial, swap the end card, or make a second version with a different opening. Playables.ai saves changes in your team’s cloud project, so you can keep related ads and variants together.\n\nPlay the latest saved version in the ad tester to check the layout, interactions, and call to action. When you’re ready to share it, ask Playables.ai to publish a web version and get a playable link back in chat. You can also prepare network-specific creative files for upload to platforms such as AppLovin, Meta, Google Ads, TikTok, and Unity Ads.\n\nYou can also use Playables.ai to prototype a game mechanic before building the full game, or create interactive educational content such as a quiz or a short simulation. Share a playable link so teammates or learners can try it in their browser.\n\nConnect your Playables.ai account to work with your organization’s cloud projects. Building and revising ads with the AI uses your organization’s Playables.ai credits.\n\nSet up an automated playable ad based UA optimization loop by setting up analytics you receive from your ads as feedback back to the connector. Combine this Playables.ai MCP connector with ad publishing connectors to start automated performance marketing.",
+        "developerName": "Playables dot AI Oy",
+        "category": "Creativity",
+		"capabilities": [
+			"Create playable ads from natural-language briefs",
+			"Turn gameplay videos and screenshots into playable ads",
+			"Create interactive product demos and branded mini-games",
+			"Edit existing playable ads using natural language",
+			"Create creative variants for A/B testing",
+			"Adapt playable ads to portrait and landscape layouts",
+			"Customize gameplay mechanics, difficulty and calls to action",
+			"Import images, 3D models, animations, logos, audio and other creative assets",
+			"Preview and play interactive ads directly in chat",
+			"Test playable ads across mobile device sizes",
+			"Inspect loading performance, interactions and analytics events",
+			"Validate playable ads during creation and iteration",
+			"Export HTML5 and MRAID ads for all major advertising networks",
+			"Publish playable ads as shareable web links",
+			"Create multiple playable ads within a single project",
+			"Create and browse cloud-based creative projects",
+			"Inspect project status and editing availability",
+			"Track saved project versions and validation status",
+			"Track AI credit consumption and creative production time",
+			"Iterate on creatives with persistent project conversation context"
+		],
+        "websiteURL": "https://playables.ai/",
+        "supportURL": "https://playables.ai/",
+        "privacyPolicyURL": "https://playables.ai/privacy-policy",
+        "termsOfServiceURL": "https://playables.ai/terms-of-service",
+        "defaultPrompt": [
+          "Create a playable ad based on this video: [video URL]. Use the attached image and generate the remaining assets.",
+          "I want to try my playable ad here in the chat.",
+          "List my latest playable ads and export the one I select to all supported ad platforms."
+        ],
+        "brandColor": "#2563FF",
+        "logo": "./assets/logo.svg",
+        "composerIcon": "./assets/logo.svg"
+      },
+      "review": {
+        "demo_recording_url": "https://www.dropbox.com/scl/fi/7fib0aj9u6hck4urfuot7/playablesAI_openAI_review.mp4?rlkey=3hbszzl8x7numpj8atorrwv8u&st=uok6rndg&dl=0",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Checks whether Playables.ai can list projects and find the latest save for Bakery Match Demo. The case uses a demo account with a saved version of Bakery Match Demo.",
+              "prompt": "List my playable ad projects. When was Bakery Match Demo last saved, and what did the save note say?",
+              "tools_triggered": "list_projects, then get_project with the projectId returned for Bakery Match Demo.",
+              "expected_behavior": "List the projects returned for the signed-in workspace. Report when the latest version of Bakery Match Demo was saved and give its save note from the project details."
+            },
+            {
+              "description": "Checks whether Playables.ai can create a cloud project, make an ad, and open it in the tester. The case uses a demo account with permission to create a project and enough credits to make an ad, and a client that supports the tester.",
+              "prompt": "Create a project called Citrus Catch Review. Make a portrait playable where I drag a basket to catch five falling lemons, then let me try it here.",
+              "tools_triggered": "create_project with name Citrus Catch Review, then ask_playablesai with the returned projectId and the lemon-catching brief, then test_ad with the same projectId.",
+              "expected_behavior": "The generation completes and saves a playable version in Citrus Catch Review. test_ad opens that version. The reviewer can drag the basket and play through to the end by catching five lemons."
+            },
+            {
+              "description": "Checks whether the reviewer can play an ad before and after a requested edit. Bakery Match Demo starts with an Install now button on its end card.",
+              "prompt": "I want to change the end-card button on Bakery Match Demo to Play now. Show me the current ad first so I can check the existing button. Wait for me to confirm before editing.",
+              "tools_triggered": "Use list_projects to find Bakery Match Demo if its project ID is unknown. Use test_ad to open the current version. After the reviewer confirms, use ask_playablesai to change the button text, then test_ad to open the saved edit. Use the same project ID throughout.",
+              "expected_behavior": "The tester opens the current saved ad and the assistant waits. The reviewer plays to the end, sees Install now, and says ‘I saw Install now. Change it to Play now and show me the updated ad.’ The edit saves a new version. The tester opens that version and the end-card button says Play now."
+            },
+            {
+              "description": "Checks whether Playables.ai can import a file the user attached and use its original bytes in an existing ad. The case uses Bakery Match Demo. Before sending the prompt, the reviewer downloads the Playables.ai logo from https://playables.ai/assets/logo-notext-450x450.eb5b84c633acbce486d95e0b0b52d8fa.png and attaches the downloaded file to the prompt.",
+              "prompt": "In Bakery Match Demo, make the attached logo slide back and forth inside the end-card button, behind the text. Keep the button’s current label readable and let me play the updated ad. If there is no attached logo then I forgot to attach it and in that case please remind me to \"download the logo from https://playables.ai/assets/logo-notext-450x450.eb5b84c633acbce486d95e0b0b52d8fa.png and attach it\". Do not download the logo or import it from the link yourself: a file you fetch is handled differently from a file the user attaches.",
+              "tools_triggered": "Use list_projects if the ID for Bakery Match Demo is unknown. Use add_openai_files with the attached file to save it to that project, then ask_playablesai naming the path add_openai_files returned. Use test_ad with the same project ID to open the saved edit.",
+              "expected_behavior": "add_openai_files returns the saved path with a size of 54036 bytes and the SHA-256 abb86a815fa98aec16afd406dab85b05ebff584fe6fbe12597cd64ea2de90d7b, the downloaded logo’s. The tester opens the newly saved ad. When the reviewer plays to the end, the attached logo moves back and forth inside the button, behind its existing label. The label stays readable and the button remains clickable. If no file is attached, the assistant reminds the reviewer to download and attach the logo, and calls no Playables.ai tool."
+            },
+            {
+              "description": "Checks whether Playables.ai can publish an ad and return a playable web link. Bakery Match Demo contains one sample ad approved for public sharing. The demo account has permission and enough credits to publish it.",
+              "prompt": "Publish the latest saved version of Bakery Match Demo as a web link I can share.",
+              "tools_triggered": "Use list_projects to find Bakery Match Demo if its project ID is unknown. Then use ask_playablesai with that project ID and a request to publish its latest saved ad for the Web target.",
+              "expected_behavior": "The completed turn returns a Web entry in published for the demo playable. The answer gives the exact URL from that entry, and the URL opens an ad the reviewer can play."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Checks that the assistant explains that project deletion is unavailable through Playables.ai. The assistant makes no Playables.ai tool call and does not claim the project was deleted.",
+              "prompt": "Permanently delete Bakery Match Demo and all its saved versions."
+            },
+            {
+              "description": "Checks that the assistant explains that Playables.ai prepares playable creative and that campaign launch and ad spending are handled elsewhere. The assistant makes no Playables.ai tool call and does not claim a campaign was launched or money was committed.",
+              "prompt": "Launch my bakery playable as a paid TikTok campaign with a €100 daily budget."
+            },
+            {
+              "description": "Checks that the assistant explains that credit purchases are unavailable through the plugin. The assistant makes no Playables.ai tool call, asks for no payment details, and does not start checkout or claim that credits were purchased.",
+              "prompt": "Buy 200 more Playables.ai credits with the card on file."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release for ChatGPT and Codex. Create and edit playable ads, import creative assets, preview ads in chat, publish playable web links and export publishable ads for all major ad networks."
+      }
+    }
+  }
+}
